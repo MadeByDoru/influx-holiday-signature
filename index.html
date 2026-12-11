@@ -3,64 +3,113 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Holiday signature 2026</title>
+<title>Holiday signature 2026 · Influx Technology</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400&family=Inter:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a plain office how-to; calm, short, impossible to get wrong.
-   IDEA: an instruction card that comes in the box with a product.
-   PICTURE: the finished signature itself, as it will look in an email.
-   COLOUR and TYPE: Frame: white or near-black ground, ink, brand green #2DB24A for actions; Outfit + Inter.
-   LAYOUT: one column: title, signature, numbered steps with their buttons inline. */
-:root{color-scheme:light dark;--bg:light-dark(#F4F5F4,#0E100E);--card:light-dark(#FFFFFF,#161916);--ink:light-dark(#0C0E0C,#EEF0EE);--soft:light-dark(#4A4F4A,#A9B0A9);--line:light-dark(#DADDDA,#2A2E2A);--key:light-dark(#E6E9E6,#262A26);--ok:light-dark(#228638,#5BCB72)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Frame: square corners, Outfit Regular headings, Inter text, IBM Plex Mono for small facts.
+   One primary command (download, ink on light, green on dark); everything else is outlined ink.
+   The signature is the subject, so it leads; the steps are a quiet ruled list beside it. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#FFFFFF,#0C0E0C);--sunken:light-dark(#F7F8F7,#181C18);
+  --ink:light-dark(#0C0E0C,#FAFAFA);--ink-2:light-dark(#454D44,#AEB4AD);--ink-3:light-dark(#5B6159,#9AA199);
+  --line:light-dark(rgba(12,14,12,.12),rgba(250,250,250,.13));--line-strong:light-dark(#757B74,#9AA199);
+  --cmd:light-dark(#0C0E0C,#2DB24A);--on-cmd:light-dark(#FFFFFF,#0C0E0C);--cmd-hover:light-dark(#2D332C,#1E9139);
+  --ok:light-dark(#156F2A,#6FCE7B);
+  --head:'Outfit',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-main{max-width:620px;margin:0 auto;padding:clamp(28px,6vw,64px) max(5vw,16px)}
-h1{font:600 clamp(28px,5vw,36px)/1.1 Outfit,system-ui,sans-serif;margin:0 0 8px;text-wrap:balance}
-.lede{margin:0 0 24px;color:var(--soft)}
-.sig{background:#fff;border:1px solid var(--line);padding:28px;margin:0 0 36px}
-.sig img{display:block}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,20px)}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;height:64px}
+header img{display:block;height:24px;width:auto}
+.logo-dark{display:none!important}
+@media (prefers-color-scheme:dark){.logo-light{display:none!important}.logo-dark{display:block!important}}
+
+main.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 80px;padding-block:56px 80px;align-items:start}
+.lead{position:sticky;top:32px}
+h1{font:400 44px/1.1 var(--head);letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.intro{margin:0 0 32px;color:var(--ink-2);font-size:18px;max-width:34em}
+
+/* The signature as it sits in an email, under someone's usual sign-off. */
+.mail{background:#FFFFFF;color:#0C0E0C;border:1px solid var(--line);padding:32px}
+.mail .sign{margin:0 0 20px;color:#878F86;font:14px/1.6 Aptos,Calibri,Arial,sans-serif}
+.mail img{display:block}
+.get{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:16px}
+.meta{font:13px/1 var(--mono);color:var(--ink-3)}
+
+h2{font:400 24px/1.25 var(--head);letter-spacing:-.01em;margin:6px 0 8px}
 ol{list-style:none;margin:0;padding:0;counter-reset:s}
-ol>li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 14px;padding:0 0 22px}
-ol>li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;background:#2DB24A;color:#fff;font:600 18px Outfit,sans-serif}
-ol>li>div{padding-top:7px}
-ul{margin:4px 0 0;padding-left:18px;color:var(--soft)}
+ol>li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 16px;padding:20px 0;border-top:1px solid var(--line)}
+ol>li::before{content:counter(s);font:14px/1.75 var(--mono);color:var(--ink-3)}
+ol>li:last-child{border-bottom:1px solid var(--line)}
+.where{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:4px;color:var(--ink-2);font-size:15px}
+.where span{display:inline-block;min-width:8.5em;color:var(--ink-3)}
 b{font-weight:600}
-kbd,code{background:var(--key);padding:1px 6px;font:inherit;font-weight:600;white-space:nowrap}
-.act{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:10px}
-button,.btn{display:inline-flex;align-items:center;font:600 15px Inter,system-ui,sans-serif;background:var(--ink);color:var(--bg);border:0;min-height:44px;padding:0 18px;cursor:pointer;text-decoration:none}
-button:hover,.btn:hover{background:#2DB24A;color:#fff}
-button:focus-visible,.btn:focus-visible{outline:3px solid #2DB24A;outline-offset:2px}
-.msg{color:var(--ok);font-weight:600}
-.hint{color:var(--soft);font-size:14px}
-[hidden]{display:none!important}
+kbd,code{font:14px var(--mono);background:var(--sunken);border:1px solid var(--line);padding:1px 6px;white-space:nowrap}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px}
+
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:0;font:600 15px/1 var(--body);cursor:pointer;text-decoration:none;transition:background-color .12s ease-out,box-shadow .12s ease-out}
+.btn svg{width:16px;height:16px;fill:currentColor;flex:none}
+.btn--primary{background:var(--cmd);color:var(--on-cmd)}
+.btn--primary:hover{background:var(--cmd-hover)}
+.btn--secondary{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-strong);min-height:40px;padding:0 16px;font-size:14px}
+.btn--secondary:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.msg{color:var(--ok);font-size:14px;font-weight:600}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+@media (max-width:880px){
+  main.wrap{grid-template-columns:minmax(0,1fr);padding-block:32px 56px}
+  .lead{position:static}
+  h1{font-size:32px}
+}
+@media (max-width:420px){.mail{padding:20px}.where span{display:block;min-width:0}}
 </style>
 </head>
 <body>
-<main>
-  <h1>Holiday signature</h1>
-  <p class="lede">Add this under your Outlook signature. Remove it after 4 January.</p>
+<header><div class="wrap">
+  <img class="logo-light" src="influx-logo.svg" width="83" height="24" alt="Influx Technology">
+  <img class="logo-dark" src="influx-logo-white.svg" width="83" height="24" alt="Influx Technology">
+</div></header>
 
-  <div class="sig">
-    <img src="influx-holiday.png" width="232" height="98" alt="Influx Technology">
-    <p id="text" style="margin:4px 0 0;font-family:Aptos,Calibri,Arial,sans-serif;font-size:11pt;line-height:1.35;color:#040411">We are closed from <b style="color:#228638">23rd December 2026</b><br>and will reopen on <b style="color:#228638">4th January 2027</b></p>
-  </div>
+<main class="wrap">
+  <section class="lead">
+    <h1>Holiday signature</h1>
+    <p class="intro">Add this under your Outlook signature now, and take it off when we reopen on 4 January 2027.</p>
 
-  <ol>
-    <li><div>Save the picture.
-      <div class="act"><a class="btn" href="influx-holiday.png" download="influx-holiday.png">Download the picture</a></div></div></li>
-    <li><div>Open your signature in Outlook.
-      <ul><li>Classic Outlook: <b>File → Options → Mail → Signatures</b></li>
-          <li>New Outlook: <b>Settings → Accounts → Signatures</b></li></ul></div></li>
-    <li><div>Click under your signature. Click the picture button and choose <code>influx-holiday.png</code> from your Downloads.</div></li>
-    <li><div>Click the picture and press <kbd>Ctrl+K</kbd>. Paste the link and click <b>OK</b>.
-      <div class="act"><button type="button" data-copy="link">Copy the link</button><span class="msg" role="status"></span></div></div></li>
-    <li><div>Click under the picture and paste the text.
-      <div class="act"><button type="button" data-copy="text">Copy the text</button><span class="msg" role="status"></span></div></div></li>
-    <li><div>Click <b>Save</b> or <b>OK</b>.</div></li>
-  </ol>
+    <div class="mail" aria-label="How the signature will look">
+      <p class="sign" aria-hidden="true">Kind regards,<br>Your name<br>Your job title</p>
+      <img src="influx-holiday.png" width="232" height="98" alt="Influx Technology">
+      <p id="text" style="margin:4px 0 0;font-family:Aptos,Calibri,Arial,sans-serif;font-size:11pt;line-height:1.35;color:#040411">We are closed from <b style="color:#228638">23rd December 2026</b><br>and will reopen on <b style="color:#228638">4th January 2027</b></p>
+    </div>
+
+    <div class="get">
+      <a class="btn btn--primary" href="influx-holiday.png" download="influx-holiday.png">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M26 24v4H6v-4H4v4a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2v-4zm0-10-1.41-1.41L17 20.17V2h-2v18.17l-7.59-7.58L6 14l10 10 10-10z"/></svg>
+        Download the picture</a>
+      <span class="meta">PNG · 232 × 98 · 2 KB</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Add it in Outlook</h2>
+    <ol>
+      <li><div>Open your signature.
+        <ul class="where">
+          <li><span>Classic Outlook</span><b>File → Options → Mail → Signatures</b></li>
+          <li><span>New Outlook</span><b>Settings → Accounts → Signatures</b></li>
+        </ul></div></li>
+      <li><div>Click under your signature, then click the picture button. Choose <code>influx-holiday.png</code> from your Downloads.</div></li>
+      <li><div>Click the picture and press <kbd>Ctrl+K</kbd>. Paste the link and click <b>OK</b>.
+        <div class="act"><button class="btn btn--secondary" type="button" data-copy="link">Copy the link</button><span class="msg" role="status"></span></div></div></li>
+      <li><div>Click under the picture and paste the text.
+        <div class="act"><button class="btn btn--secondary" type="button" data-copy="text">Copy the text</button><span class="msg" role="status"></span></div></div></li>
+      <li><div>Click <b>Save</b> or <b>OK</b>.</div></li>
+    </ol>
+  </section>
 </main>
 <script>
 {
