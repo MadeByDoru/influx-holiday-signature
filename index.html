@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holiday signature 2026</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a plain office how-to; calm, short, impossible to get wrong.
+   IDEA: an instruction card that comes in the box with a product.
+   PICTURE: the finished signature itself, as it will look in an email.
+   COLOUR and TYPE: Frame: white or near-black ground, ink, brand green #2DB24A for actions; Outfit + Inter.
+   LAYOUT: one column: title, signature, numbered steps with their buttons inline. */
+:root{color-scheme:light dark;--bg:light-dark(#F4F5F4,#0E100E);--card:light-dark(#FFFFFF,#161916);--ink:light-dark(#0C0E0C,#EEF0EE);--soft:light-dark(#4A4F4A,#A9B0A9);--line:light-dark(#DADDDA,#2A2E2A);--key:light-dark(#E6E9E6,#262A26);--ok:light-dark(#228638,#5BCB72)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:620px;margin:0 auto;padding:clamp(28px,6vw,64px) max(5vw,16px)}
+h1{font:600 clamp(28px,5vw,36px)/1.1 Outfit,system-ui,sans-serif;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0 0 24px;color:var(--soft)}
+.sig{background:#fff;border:1px solid var(--line);padding:28px;margin:0 0 36px}
+.sig img{display:block}
+ol{list-style:none;margin:0;padding:0;counter-reset:s}
+ol>li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 14px;padding:0 0 22px}
+ol>li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;background:#2DB24A;color:#fff;font:600 18px Outfit,sans-serif}
+ol>li>div{padding-top:7px}
+ul{margin:4px 0 0;padding-left:18px;color:var(--soft)}
+b{font-weight:600}
+kbd,code{background:var(--key);padding:1px 6px;font:inherit;font-weight:600;white-space:nowrap}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:10px}
+button,.btn{display:inline-flex;align-items:center;font:600 15px Inter,system-ui,sans-serif;background:var(--ink);color:var(--bg);border:0;min-height:44px;padding:0 18px;cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{background:#2DB24A;color:#fff}
+button:focus-visible,.btn:focus-visible{outline:3px solid #2DB24A;outline-offset:2px}
+.msg{color:var(--ok);font-weight:600}
+.hint{color:var(--soft);font-size:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>Holiday signature</h1>
+  <p class="lede">Add this under your Outlook signature. Remove it after 4 January.</p>
+
+  <div class="sig">
+    <img src="influx-holiday.gif" width="232" height="98" alt="Influx Technology">
+    <p id="text" style="margin:4px 0 0;font-family:Aptos,Calibri,Arial,sans-serif;font-size:11pt;line-height:1.35;color:#040411">We are closed from <b style="color:#228638">23rd December 2026</b><br>and will reopen on <b style="color:#228638">4th January 2027</b></p>
+  </div>
+
+  <ol>
+    <li><div>Save the picture.
+      <div class="act"><a class="btn" href="influx-holiday.gif" download="influx-holiday.gif">Download the picture</a></div></div></li>
+    <li><div>Open your signature in Outlook.
+      <ul><li>Classic Outlook: <b>File → Options → Mail → Signatures</b></li>
+          <li>New Outlook: <b>Settings → Accounts → Signatures</b></li></ul></div></li>
+    <li><div>Click under your signature. Click the picture button and choose <code>influx-holiday.gif</code> from your Downloads.</div></li>
+    <li><div>Click the picture and press <kbd>Ctrl+K</kbd>. Paste the link and click <b>OK</b>.
+      <div class="act"><button type="button" data-copy="link">Copy the link</button><span class="msg" role="status"></span></div></div></li>
+    <li><div>Click under the picture and paste the text.
+      <div class="act"><button type="button" data-copy="text">Copy the text</button><span class="msg" role="status"></span></div></div></li>
+    <li><div>Click <b>Save</b> or <b>OK</b>.</div></li>
+  </ol>
+</main>
+<script>
+{
+  const LINK = 'https://influxtechnology.com/?utm_source=email_signature&utm_medium=email&utm_campaign=holiday_2026';
+  const text = document.getElementById('text');
+  const say = (btn, m) => { document.querySelectorAll('.msg').forEach(s => s.textContent = ''); btn.nextElementSibling.textContent = m; };
+
+  // Old-style copy, used when the clipboard API is refused.
+  const legacyCopy = (html, plain) => {
+    const put = e => { if (html) e.clipboardData.setData('text/html', html); e.clipboardData.setData('text/plain', plain); e.preventDefault(); };
+    document.addEventListener('copy', put, {once: true});
+    return document.execCommand('copy');
+  };
+
+  document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
+    const isLink = btn.dataset.copy === 'link';
+    // Only the text's own styles: the page background would show as a box in dark mode.
+    const html = isLink ? '' : text.outerHTML;
+    const plain = isLink ? LINK : text.innerText.replace(/\n/g, ' ');
+    try {
+      const item = {'text/plain': new Blob([plain], {type: 'text/plain'})};
+      if (html) item['text/html'] = new Blob([html], {type: 'text/html'});
+      await navigator.clipboard.write([new ClipboardItem(item)]);
+      say(btn, 'Copied');
+    } catch (e) {
+      say(btn, legacyCopy(html, plain) ? 'Copied' : 'Copy did not work. Select it and press Ctrl+C.');
+    }
+  }));
+}
+</script>
+</body>
+</html>
